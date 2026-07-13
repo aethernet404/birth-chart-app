@@ -1,4 +1,4 @@
-const CACHE_NAME = 'birth-chart-v2';
+const CACHE_NAME = 'birth-chart-v3';
 
 // Paths are relative to this file's own location so the app works whether
 // it's served at a domain root or a GitHub Pages project subpath.
@@ -14,6 +14,9 @@ const PRECACHE_URLS = [
   './scripts/form.js',
   './scripts/geocode.js',
   './scripts/time.js',
+  './scripts/aspects.js',
+  './scripts/interpretations.js',
+  './scripts/storage.js',
   './vendor/astrochart/astrochart.js',
   './vendor/sweph/src/swisseph.js',
   './vendor/sweph/wasm/swisseph.js',

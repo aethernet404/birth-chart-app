@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <title>Birth Chart App</title>
   <link rel="stylesheet" href="styles/main.css">
 </head>
@@ -20,10 +21,16 @@
     </header>
     <main>
       <section id="input-section">
+        <details id="saved-charts-details">
+          <summary>Saved charts (<span id="saved-charts-count">0</span>)</summary>
+          <ul id="saved-charts-list" class="saved-charts-list"></ul>
+        </details>
+
         <form id="birth-form" novalidate>
           <div class="field-group">
             <label for="birth-date">Birth date</label>
-            <input type="date" id="birth-date" required>
+            <input type="date" id="birth-date" required min="1800-01-01" max="2399-12-31">
+            <small class="field-hint">Supported range: 1800–2399</small>
           </div>
 
           <div class="field-group">
@@ -96,12 +103,33 @@
           <div id="chart-wheel"></div>
         </div>
 
+        <div class="save-chart-row">
+          <input type="text" id="save-chart-label" placeholder="Name this chart (e.g. “Me”, “Mom”)">
+          <button type="button" id="save-chart-btn">Save chart</button>
+          <span id="save-chart-status" class="form-status"></span>
+        </div>
+
+        <div id="interpretations" class="interpretations">
+          <p id="interp-sun"></p>
+          <p id="interp-moon"></p>
+          <p id="interp-rising"></p>
+        </div>
+
+        <h2 class="section-heading">Placements</h2>
         <table id="placements-table">
           <thead>
             <tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th></tr>
           </thead>
           <tbody id="placements-body"></tbody>
         </table>
+
+        <details id="planet-interpretations-details">
+          <summary>Planet-by-planet interpretations</summary>
+          <ul id="planet-interp-list" class="interp-list"></ul>
+        </details>
+
+        <h2 class="section-heading">Aspects</h2>
+        <ul id="aspects-list" class="aspects-list"></ul>
       </section>
     </main>
     <footer>

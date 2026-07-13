@@ -14,6 +14,11 @@ Built as a static PWA with zero backend dependencies. All calculations run clien
   cities, pop. 5,000+) resolves lat/lon and historical UTC offset without
   any network calls; manual lat/lon entry is available as a fallback
 - 🎡 **Chart wheel** — SVG rendering via [AstroChart](https://github.com/AstroDraw/AstroChart)
+- 📖 **Interpretations** — Sun/Moon/Rising readings, a per-planet blurb for
+  Mercury–Pluto, and major aspects (conjunction, sextile, square, trine,
+  opposition) between all planet pairs, each with a plain-language reading
+- 💾 **Save charts** — save computed charts locally (e.g. yourself, family)
+  and reload them instantly without re-entering birth data
 - 📱 **PWA** — installable on mobile, works fully offline after first load
 - 🔒 **Private** — all data and calculations stay on-device, nothing is sent
   to a server

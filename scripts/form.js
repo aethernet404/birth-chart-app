@@ -84,10 +84,19 @@ export function setFormStatus(message, isError = false) {
   statusEl.classList.toggle('form-status-error', isError);
 }
 
-export function setSubmitting(isSubmitting) {
-  submitBtn.disabled = isSubmitting;
-  submitBtn.textContent = isSubmitting ? 'Calculating…' : 'Calculate Chart';
+const BUTTON_LABELS = {
+  loading: 'Loading engine…',
+  ready: 'Calculate Chart',
+  submitting: 'Calculating…',
+};
+
+export function setButtonState(state) {
+  submitBtn.disabled = state !== 'ready';
+  submitBtn.textContent = BUTTON_LABELS[state] ?? BUTTON_LABELS.ready;
 }
+
+const MIN_YEAR = 1800;
+const MAX_YEAR = 2399;
 
 function resolveLocation() {
   if (selectedLocation) return selectedLocation;
@@ -99,6 +108,24 @@ function resolveLocation() {
   return null;
 }
 
+export function populateForm(input) {
+  const pad = (n) => String(n).padStart(2, '0');
+  dateInput.value = `${String(input.year).padStart(4, '0')}-${pad(input.month)}-${pad(input.day)}`;
+
+  timeUnknownCheckbox.checked = Boolean(input.timeUnknown);
+  timeInput.disabled = Boolean(input.timeUnknown);
+  timeInput.required = !input.timeUnknown;
+  if (!input.timeUnknown) {
+    timeInput.value = `${pad(input.hour)}:${pad(input.minute)}`;
+  }
+
+  selectedLocation = input.location;
+  cityInput.value = input.location.name || 'Custom location';
+  hideSuggestions();
+
+  houseSystemSelect.value = input.houseSystem;
+}
+
 export function initForm(onSubmit) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -106,6 +133,11 @@ export function initForm(onSubmit) {
 
     if (!dateInput.value) {
       setFormStatus('Please enter a birth date.', true);
+      return;
+    }
+    const [year] = dateInput.value.split('-').map(Number);
+    if (year < MIN_YEAR || year > MAX_YEAR) {
+      setFormStatus(`Birth year must be between ${MIN_YEAR} and ${MAX_YEAR} (the bundled ephemeris data's supported range).`, true);
       return;
     }
     const timeUnknown = timeUnknownCheckbox.checked;
@@ -119,7 +151,7 @@ export function initForm(onSubmit) {
       return;
     }
 
-    const [year, month, day] = dateInput.value.split('-').map(Number);
+    const [, month, day] = dateInput.value.split('-').map(Number);
     const [hour, minute] = timeUnknown ? [12, 0] : timeInput.value.split(':').map(Number);
 
     await onSubmit({
