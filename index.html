@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#1a1a2e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <title>Birth Chart App</title>
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
   <div id="app">
@@ -20,13 +20,96 @@
     </header>
     <main>
       <section id="input-section">
-        <p class="placeholder">Birth chart calculator coming soon.</p>
+        <form id="birth-form" novalidate>
+          <div class="field-group">
+            <label for="birth-date">Birth date</label>
+            <input type="date" id="birth-date" required>
+          </div>
+
+          <div class="field-group">
+            <label for="birth-time">Birth time</label>
+            <input type="time" id="birth-time" step="60">
+            <label class="checkbox-label">
+              <input type="checkbox" id="time-unknown">
+              Time unknown (Rising sign &amp; houses will be skipped)
+            </label>
+          </div>
+
+          <div class="field-group city-field">
+            <label for="birth-city">Birth location</label>
+            <input type="text" id="birth-city" autocomplete="off" placeholder="Start typing a city…" required>
+            <ul id="city-suggestions" class="suggestions-list" hidden></ul>
+          </div>
+
+          <details id="manual-location">
+            <summary>Can't find your city? Enter coordinates manually</summary>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="manual-lat">Latitude</label>
+                <input type="number" id="manual-lat" step="0.0001" min="-90" max="90" placeholder="e.g. 40.7128">
+              </div>
+              <div class="field-group">
+                <label for="manual-lon">Longitude</label>
+                <input type="number" id="manual-lon" step="0.0001" min="-180" max="180" placeholder="e.g. -74.0060">
+              </div>
+              <div class="field-group">
+                <label for="manual-tz">Timezone</label>
+                <select id="manual-tz"></select>
+              </div>
+            </div>
+          </details>
+
+          <div class="field-group">
+            <label for="house-system">House system</label>
+            <select id="house-system">
+              <option value="placidus" selected>Placidus</option>
+              <option value="wholeSign">Whole Sign</option>
+              <option value="equal">Equal</option>
+              <option value="koch">Koch</option>
+              <option value="campanus">Campanus</option>
+              <option value="regiomontanus">Regiomontanus</option>
+            </select>
+          </div>
+
+          <button type="submit" id="calculate-btn">Calculate Chart</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="results-section" hidden>
+        <div class="big-three">
+          <div class="big-three-item">
+            <span class="label">Sun</span>
+            <span class="value" id="sun-sign">—</span>
+          </div>
+          <div class="big-three-item">
+            <span class="label">Moon</span>
+            <span class="value" id="moon-sign">—</span>
+          </div>
+          <div class="big-three-item">
+            <span class="label">Rising</span>
+            <span class="value" id="rising-sign">—</span>
+          </div>
+        </div>
+
+        <div id="chart-wheel-container">
+          <div id="chart-wheel"></div>
+        </div>
+
+        <table id="placements-table">
+          <thead>
+            <tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th></tr>
+          </thead>
+          <tbody id="placements-body"></tbody>
+        </table>
       </section>
     </main>
     <footer>
       <p>All calculations run on-device. Nothing is sent to a server.</p>
     </footer>
   </div>
-  <script src="/scripts/app.js"></script>
+  <script src="vendor/astrochart/astrochart.js"></script>
+  <script type="module" src="scripts/chart.js"></script>
+  <script src="scripts/app.js"></script>
 </body>
 </html>

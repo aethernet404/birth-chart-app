@@ -1,0 +1,14 @@
+{
+  "name": "build-cities-dataset",
+  "private": true,
+  "description": "One-time offline data-generation tool. Not part of the deployed app or any build step — run manually to regenerate data/cities.json.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "all-the-cities": "3.1.0",
+    "pbf": "3.2.1",
+    "geo-tz": "8.1.8"
+  }
+}

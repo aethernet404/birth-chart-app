@@ -1,11 +1,27 @@
-const CACHE_NAME = 'birth-chart-v1';
+const CACHE_NAME = 'birth-chart-v2';
 
+// Paths are relative to this file's own location so the app works whether
+// it's served at a domain root or a GitHub Pages project subpath.
 const PRECACHE_URLS = [
-  '/birth-chart-app/',
-  '/birth-chart-app/index.html',
-  '/birth-chart-app/styles/main.css',
-  '/birth-chart-app/scripts/app.js',
-  '/birth-chart-app/manifest.json'
+  './',
+  './index.html',
+  './404.html',
+  './manifest.json',
+  './styles/main.css',
+  './scripts/app.js',
+  './scripts/chart.js',
+  './scripts/ephemeris.js',
+  './scripts/form.js',
+  './scripts/geocode.js',
+  './scripts/time.js',
+  './vendor/astrochart/astrochart.js',
+  './vendor/sweph/src/swisseph.js',
+  './vendor/sweph/wasm/swisseph.js',
+  './vendor/sweph/wasm/swisseph.wasm',
+  './vendor/sweph/wasm/swisseph.data',
+  './data/cities.json',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -25,13 +41,25 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match('/birth-chart-app/index.html'))
+      fetch(event.request).catch(() => caches.match('./index.html'))
     );
     return;
   }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      });
+    })
   );
 });
