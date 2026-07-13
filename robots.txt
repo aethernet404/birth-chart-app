@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aethernet404.github.io/birth-chart-app/sitemap.xml
